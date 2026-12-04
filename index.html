@@ -4,183 +4,528 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Demo Website</title>
+<title>Abhi | Developer Portfolio</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080d18;
+    --card: #111a2b;
+    --blue: #38bdf8;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
 }
 
 body {
-    background: #0f172a;
-    color: white;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
 nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 22px 8%;
-    background: #111c33;
+    background: rgba(8,13,24,.9);
+    backdrop-filter: blur(15px);
+    z-index: 100;
+    border-bottom: 1px solid #1e293b;
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #38bdf8;
+    font-size: 23px;
+    font-weight: 800;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 25px;
+.logo span {
+    color: var(--blue);
+}
+
+.navlinks {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.navlinks a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: .3s;
+}
+
+.navlinks a:hover {
+    color: var(--blue);
+}
+
+.menu {
+    display: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+section {
+    padding: 100px 10%;
 }
 
 .hero {
-    min-height: 75vh;
+    min-height: 100vh;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
-    text-align: center;
-    padding: 30px;
-    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    justify-content: space-between;
+    gap: 50px;
+    padding-top: 130px;
+    background:
+    radial-gradient(circle at 80% 40%, #12315a55, transparent 35%);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    color: var(--blue);
+    background: #38bdf815;
+    border: 1px solid #38bdf830;
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 25px;
 }
 
 .hero h1 {
-    font-size: clamp(36px, 6vw, 60px);
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.1;
     margin-bottom: 20px;
 }
 
 .hero h1 span {
-    color: #38bdf8;
+    color: var(--blue);
 }
 
 .hero p {
-    color: #cbd5e1;
-    font-size: 18px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 16px;
     max-width: 550px;
-    line-height: 1.6;
 }
 
-button {
-    background: #38bdf8;
-    color: #0f172a;
-    border: none;
-    padding: 14px 28px;
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 14px 23px;
     border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 25px;
-    transition: 0.3s;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
 }
 
-button:hover {
-    background: #7dd3fc;
-    transform: translateY(-3px);
+.primary {
+    background: var(--blue);
+    color: #06111f;
 }
 
-.features {
-    padding: 65px 8%;
-    text-align: center;
-}
-
-.features h2 {
-    font-size: 32px;
-    margin-bottom: 35px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 25px;
-}
-
-.card {
-    background: #1e293b;
-    padding: 35px 20px;
-    border-radius: 15px;
+.secondary {
     border: 1px solid #334155;
-    transition: 0.3s;
+    color: white;
 }
 
-.card:hover {
-    transform: translateY(-8px);
-    border-color: #38bdf8;
+.btn:hover {
+    transform: translateY(-4px);
 }
 
-.card h3 {
-    color: #38bdf8;
+.profile {
+    width: 280px;
+    height: 280px;
+    flex-shrink: 0;
+    border: 2px solid var(--blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+    color: var(--blue);
+    background: linear-gradient(145deg,#172b48,#0c1424);
+    box-shadow: 0 0 60px #38bdf825;
+}
+
+.heading {
+    font-size: 34px;
     margin-bottom: 15px;
 }
 
-.card p {
-    color: #cbd5e1;
-    line-height: 1.5;
+.heading span {
+    color: var(--blue);
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+.about-box {
+    background: var(--card);
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #263449;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.skills-grid, .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 20px;
+}
+
+.skill, .project {
+    background: var(--card);
+    border: 1px solid #263449;
+    border-radius: 13px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.skill:hover, .project:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue);
+}
+
+.skill h3, .project h3 {
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.skill p, .project p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.project .number {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.education {
+    border-left: 2px solid var(--blue);
+    padding: 5px 25px;
+    margin-top: 20px;
+}
+
+.education h3 {
+    margin-bottom: 10px;
+}
+
+.education p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.contact-box {
+    text-align: center;
+    padding: 50px 20px;
+    border: 1px solid #263449;
+    background: var(--card);
+    border-radius: 15px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin: 15px 0 25px;
 }
 
 footer {
-    background: #111c33;
+    padding: 30px;
     text-align: center;
-    padding: 22px;
-    color: #94a3b8;
+    border-top: 1px solid #263449;
+    color: var(--muted);
+    font-size: 13px;
 }
 
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 750px) {
+    .navlinks {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #111a2b;
+        padding: 25px;
+        flex-direction: column;
+    }
+
+    .navlinks.active {
+        display: flex;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .hero p {
+        margin: auto;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .profile {
+        width: 190px;
+        height: 190px;
+        font-size: 70px;
+    }
+
+    section {
+        padding: 80px 7%;
+    }
+}
 </style>
 </head>
 
 <body>
 
 <nav>
-    <div class="logo">DEMO.</div>
-    <div>
+    <div class="logo">Abhi<span>Tech</span>.</div>
+
+    <div class="navlinks" id="navlinks">
         <a href="#home">Home</a>
-        <a href="#features">Features</a>
         <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
     </div>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
 </nav>
 
+<!-- HOME -->
 <section class="hero" id="home">
-    <h1>Welcome to <span>My Website</span></h1>
-    <p>
-        This is a modern HTML demo website.
-        Explore its design, features and interactive elements.
-    </p>
-    <button onclick="showMessage()">Explore Demo</button>
+
+    <div class="hero-content">
+        <div class="tag">● Computer Engineering Student</div>
+
+        <h1>Hi, I'm <span>Abhi.</span><br>
+        Developer & Tech Explorer.</h1>
+
+        <p>
+            I explore technology, build applications and learn
+            how things work. Interested in software development,
+            Linux, cybersecurity and emerging technologies.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn primary">Explore Projects →</a>
+            <a href="#contact" class="btn secondary">Contact Me</a>
+        </div>
+    </div>
+
+    <div class="profile">A</div>
+
 </section>
 
-<section class="features" id="features">
-    <h2>Our Features</h2>
+<!-- ABOUT -->
+<section id="about" class="reveal">
 
-    <div class="cards">
-        <div class="card">
-            <h3>Modern Design</h3>
-            <p>A clean and attractive interface with a modern look.</p>
+    <h2 class="heading">About <span>Me</span></h2>
+    <p class="subtitle">A little introduction.</p>
+
+    <div class="about-box">
+        I'm a Computer Engineering student interested in
+        technology and practical problem-solving.
+
+        <br><br>
+
+        My interests include programming, Android development,
+        web technologies, Linux systems and cybersecurity.
+
+        <br><br>
+
+        I believe in learning by building real projects,
+        experimenting with technology and improving my skills
+        every day.
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="reveal">
+
+    <h2 class="heading">My <span>Skills</span></h2>
+    <p class="subtitle">Technologies and areas I'm learning.</p>
+
+    <div class="skills-grid">
+
+        <div class="skill">
+            <h3>HTML & CSS</h3>
+            <p>Web development, responsive layouts and UI design.</p>
         </div>
 
-        <div class="card">
-            <h3>Responsive</h3>
-            <p>Works on desktops, tablets and mobile devices.</p>
+        <div class="skill">
+            <h3>JavaScript</h3>
+            <p>Interactive websites and frontend functionality.</p>
         </div>
 
-        <div class="card">
-            <h3>Interactive</h3>
-            <p>Buttons and interactive elements powered by JavaScript.</p>
+        <div class="skill">
+            <h3>Python</h3>
+            <p>Programming fundamentals and automation.</p>
         </div>
+
+        <div class="skill">
+            <h3>Linux</h3>
+            <p>Linux commands, system administration and shell.</p>
+        </div>
+
+        <div class="skill">
+            <h3>Cybersecurity</h3>
+            <p>Networking, ethical hacking and security fundamentals.</p>
+        </div>
+
+        <div class="skill">
+            <h3>Android Development</h3>
+            <p>Kotlin, Android Studio and Firebase.</p>
+        </div>
+
     </div>
 </section>
 
-<footer id="about">
-    © 2026 My Demo Website | All Rights Reserved
+<!-- PROJECTS -->
+<section id="projects" class="reveal">
+
+    <h2 class="heading">My <span>Projects</span></h2>
+    <p class="subtitle">Some projects I'm developing and exploring.</p>
+
+    <div class="projects-grid">
+
+        <div class="project">
+            <div class="number">PROJECT 01</div>
+            <h3>Meetly</h3>
+            <p>
+                An Android application for meeting and chatting
+                with people using Kotlin and Firebase.
+            </p>
+        </div>
+
+        <div class="project">
+            <div class="number">PROJECT 02</div>
+            <h3>LabShare</h3>
+            <p>
+                An offline-first local sharing platform
+                for transferring files between lab computers.
+            </p>
+        </div>
+
+        <div class="project">
+            <div class="number">PROJECT 03</div>
+            <h3>Linux Experiments</h3>
+            <p>
+                Practical Linux administration, networking
+                and cybersecurity learning projects.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="reveal">
+
+    <h2 class="heading">My <span>Education</span></h2>
+
+    <div class="education">
+        <h3>Diploma in Computer Engineering</h3>
+        <p>Government Polytechnic College</p>
+        <p>Currently pursuing studies in Computer Engineering.</p>
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+
+    <div class="contact-box">
+        <h2 class="heading">Let's <span>Connect</span></h2>
+
+        <p>
+            Interested in technology, projects or collaboration?
+            Feel free to connect.
+        </p>
+
+        <a href="mailto:yourmail@example.com"
+           class="btn primary">Send an Email →</a>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 AbhiTech Lab. Built with HTML, CSS & JavaScript.
 </footer>
 
 <script>
-function showMessage() {
-    alert("Welcome! Your demo website is working.");
+function toggleMenu() {
+    document.getElementById("navlinks").classList.toggle("active");
 }
+
+document.querySelectorAll(".navlinks a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navlinks").classList.remove("active");
+    });
+});
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
 </script>
 
 </body>
